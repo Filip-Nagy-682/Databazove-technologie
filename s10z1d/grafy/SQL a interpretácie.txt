@@ -1,0 +1,40 @@
+1. Koľko objednávok majú 3 najpopulárnejšie kategórie?
+
+SQL:
+SELECT * FROM dbt_reporting.rpt_most_popular_categories
+ORDER BY order_count DESC
+LIMIT 5;
+
+Graf:
+most_popular_categories.png
+
+Interpretácia:
+Kategória beverages má 37 objednávok,
+Kategória confections má 36 objednávok,
+Kategória seafood má 34 objednávok
+
+-------------------------------------------------------------------------------
+
+2. Koľko objednávok má každá krajina?
+
+SQL:
+SELECT * FROM dbt_reporting.rpt_orders_by_country
+ORDER BY order_count DESC;
+
+Graf: orders_by_country.png
+
+Interpretácia:
+Tri krajiny s najviac objednávkami sú USA, Nemecko, a Brazília.
+
+-------------------------------------------------------------------------------
+
+3. V ktorom dni v týždni bolo vykonaných najviac objednávok?
+
+SQL:
+SELECT * FROM dbt_reporting.rpt_orders_by_day_of_week
+ORDER BY day_id ASC;
+
+Graf: orders_by_day_of_week.png
+
+Interpretácia:
+Najviac objednávok bolo vykonaných na pondelkoch.
