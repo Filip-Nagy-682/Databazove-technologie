@@ -1,0 +1,33 @@
+name: 's11z1b'
+version: '1.0.0'
+profile: 's11z1b'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  bronze_schema: bronze
+
+models:
+  s11z1b:
+    staging:
+      +materialized: view
+      +schema: silver
+    marts:
+      +materialized: table
+      +schema: gold
+    reporting:
+      +materialized: view
+      +schema: reporting
+
+tests:
+  staging:
+    +store_failures: true

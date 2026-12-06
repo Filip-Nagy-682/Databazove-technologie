@@ -1,0 +1,19 @@
+1. Akú čiastku hodnotení vykonali muži a ženy?
+Obrázok: gender_rating_percent.png
+SQL:
+SELECT *
+FROM dbt_reporting.rpt_gender_rating_percent;
+
+2. Ktorých 10 kníh je najlepšie hodnotených?
+Obrázok: highest_rated_books.png
+SQL:
+SELECT *
+FROM dbt_reporting.rpt_highest_rated_books
+ORDER BY average_rating DESC
+LIMIT 10
+
+3. Koľko hodnotení poskytlo každé povolanie?
+Obrázok: occupation_rating_count.png
+SQL:
+SELECT *
+FROM dbt_reporting.rpt_occupation_rating_count

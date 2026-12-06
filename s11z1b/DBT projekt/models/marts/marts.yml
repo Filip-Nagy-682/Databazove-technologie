@@ -1,0 +1,166 @@
+models:
+  - name: sdim_education_level
+    columns:
+      - name: education_id
+        data_tests:
+          - unique
+          - not_null
+      - name: education_name
+        data_tests:
+          - not_null
+  
+  - name: sdim_occupation
+    columns:
+      - name: occupation_id
+        data_tests:
+          - unique
+          - not_null
+      - name: occupation_name
+        data_tests:
+          - not_null
+
+  - name: dim_book
+    columns:
+      - name: isbn
+        data_tests:
+          - unique
+          - not_null
+      - name: title
+        data_tests:
+          - not_null
+      - name: author
+        data_tests:
+          - not_null
+      - name: release_year
+        data_tests:
+          - not_null
+      - name: publisher
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests:
+          - unique
+          - not_null
+      - name: rated_at
+        data_tests:
+          - unique
+          - not_null
+      - name: day
+        data_tests:
+          - not_null
+      - name: month
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+      - name: day_of_week
+        data_tests:
+          - not_null
+      - name: day_name
+        data_tests:
+          - not_null
+      - name: week
+        data_tests:
+          - not_null
+      - name: month_name
+        data_tests:
+          - not_null
+      - name: quarter
+        data_tests:
+          - not_null
+  
+  - name: dim_time
+    columns:
+      - name: time_id
+        data_tests:
+          - unique
+          - not_null
+      - name: rated_time
+        data_tests:
+          - unique
+          - not_null
+      - name: hour
+        data_tests:
+          - not_null
+      - name: minute
+        data_tests:
+          - not_null
+      - name: second
+        data_tests:
+          - not_null
+      - name: time_of_day
+        data_tests:
+          - not_null
+    
+  - name: dim_user
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_name
+        data_tests:
+          - not_null
+      - name: age
+        data_tests:
+          - not_null
+      - name: gender
+        data_tests:
+          - not_null
+      - name: occupation_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_occupation')
+                field: occupation_id
+      - name: education_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('sdim_education_level')
+                field: education_id
+  
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+      - name: rating
+        data_tests:
+          - not_null
+      - name: isbn
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_book')
+                field: isbn
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
+      

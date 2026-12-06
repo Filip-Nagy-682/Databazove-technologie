@@ -1,0 +1,36 @@
+models:
+  - name: rpt_gender_rating_percent
+    columns:
+      - name: gender
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Male', 'Female']
+      - name: rating_count
+        data_tests:
+          - not_null
+      - name: rating_percent
+        data_tests:
+          - not_null
+
+  - name: rpt_highest_rated_books
+    columns:
+      - name: title
+        data_tests:
+          - unique
+          - not_null
+      - name: average_rating
+        data_tests:
+          - not_null
+
+  - name: rpt_occupation_rating_count
+    columns:
+      - name: occupation_name
+        data_tests:
+          - unique
+          - not_null
+      - name: rating_count
+        data_tests:
+          - not_null
